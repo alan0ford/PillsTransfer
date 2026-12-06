@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_more">Altre opzioni</string>
+    <string name="menu_import">Importa lo zip dei log di Mi Fitness…</string>
+    <string name="menu_keys">Chiave della band…</string>
+    <string name="menu_instructions">Istruzioni e licenza</string>
+    <string name="back">Indietro</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annulla</string>
+
+    <!-- band -->
+    <string name="section_band">Band</string>
+    <string name="band_none">Nessuna band associata. Associala prima con Mi Fitness.</string>
+    <string name="band_permission_needed">PillsTransfer ha bisogno del permesso «Dispositivi nelle vicinanze» per vedere la band.</string>
+    <string name="band_permission_button">Consenti «Dispositivi nelle vicinanze»</string>
+    <string name="bluetooth_off">Il Bluetooth è spento.</string>
+    <string name="key_found">Chiave: %1$s</string>
+    <string name="key_missing">Manca la chiave di questa band: importa lo zip dei log di Mi Fitness.</string>
+    <string name="keys_button">Chiave della band…</string>
+
+    <!-- quadrante -->
+    <string name="section_file">Quadrante (.bin)</string>
+    <string name="pick_button">1 · Carica e controlla un file .bin…</string>
+    <string name="file_none">Nessun file scelto.</string>
+    <string name="file_info">%1$s\nID %2$s · %3$s · formato %4$s · facce: %5$d</string>
+    <string name="file_name_translated">(nome tradotto dalla band)</string>
+    <string name="check_ok">Controllo superato: si può inviare.</string>
+    <string name="check_warnings">Controllo: si può inviare, ma:</string>
+    <string name="check_errors">Controllo: non si può inviare:</string>
+
+    <!-- Mi Fitness -->
+    <string name="section_mifit">Mi Fitness</string>
+    <string name="mifit_missing">Mi Fitness non è installata: non c\'è niente da fare.</string>
+    <string name="mifit_connected">Mi Fitness ha ancora il permesso «Dispositivi nelle vicinanze» e tiene occupata la band: toglilo prima di inviare.</string>
+    <string name="mifit_detached">Mi Fitness non ha il permesso «Dispositivi nelle vicinanze»: la band è libera. Ridaglielo dopo l\'invio.</string>
+    <string name="mifit_button">Apri le autorizzazioni di Mi Fitness</string>
+
+    <!-- invio -->
+    <string name="send_button">2 · Invia alla band</string>
+    <string name="cancel_button">Annulla</string>
+    <string name="status_idle">Pronto.</string>
+    <string name="status_connecting">Collegamento a %1$s…</string>
+    <string name="status_connect_failed">Collegamento non riuscito. Hai tolto il permesso a Mi Fitness? La band è vicina e accesa?</string>
+    <string name="step_connected">Collegato.</string>
+    <string name="step_protocol">Protocollo seriale %1$s.</string>
+    <string name="step_authenticating">Autenticazione con la chiave…</string>
+    <string name="step_authenticated">Autenticato.</string>
+    <string name="step_listing">Lettura dei quadranti sulla band…</string>
+    <string name="step_removing">Rimozione della copia vecchia (%1$s)…</string>
+    <string name="step_installing">Richiesta di installazione, ID %1$s…</string>
+    <string name="step_uploading">Invio: %1$s…</string>
+    <string name="step_waiting">Attesa che la band finisca…</string>
+    <string name="step_activating">Attivazione del quadrante…</string>
+    <string name="step_done">Fatto: il quadrante è sulla band.</string>
+    <string name="done_reminder">Ora ridai a Mi Fitness il permesso «Dispositivi nelle vicinanze».</string>
+    <string name="faces_on_band">Sulla band: %1$s</string>
+    <string name="section_log">Registro</string>
+    <string name="opt_details">dettagli tecnici</string>
+    <string name="log_copy">Copia</string>
+    <string name="log_copied">Registro copiato.</string>
+    <string name="preview_description">Anteprima del quadrante</string>
+    <string name="file_changed">Il file è cambiato dopo il controllo: guarda il nuovo controllo, poi premi di nuovo Invia.</string>
+
+    <!-- errori -->
+    <string name="err_connection_lost">La connessione si è interrotta.</string>
+    <string name="err_no_session">La band non ha aperto la sessione.</string>
+    <string name="err_wrong_key">La chiave non è di questa band. Importa uno zip dei log nuovo (la chiave cambia quando la band viene riassociata o ripristinata).</string>
+    <string name="err_auth_refused">La band ha rifiutato l\'autenticazione (%1$s).</string>
+    <string name="err_timeout">La band non ha risposto (%1$s).</string>
+    <string name="err_no_ack">La band ha smesso di confermare i dati (pacchetto %1$s).</string>
+    <string name="err_already_present">Sulla band c\'è già un quadrante con ID %1$s. Toglilo dalla band (o da Mi Fitness), oppure dai al nuovo un altro ID, poi riprova.</string>
+    <string name="err_not_removable">Il quadrante con ID %1$s è sulla band e non si può rimuovere.</string>
+    <string name="err_install_refused">La band ha rifiutato il quadrante (codice %1$s). Forse è piena: cancella un quadrante e riprova.</string>
+    <string name="err_upload_refused">La band ha rifiutato l\'invio (codice %1$s).</string>
+    <string name="err_not_in_list">Inviato, ma la band non elenca il quadrante: probabilmente lo ha scartato.</string>
+    <string name="err_protocol">Dati inattesi dalla band (%1$s).</string>
+    <string name="err_cancelled">Annullato.</string>
+    <string name="err_unexpected">Errore inatteso: %1$s</string>
+    <string name="err_no_device">Scegli prima la band.</string>
+    <string name="err_no_key">Importa prima la chiave di questa band.</string>
+    <string name="err_no_file">Scegli prima un file .bin.</string>
+    <string name="err_file_unreadable">Il file non si può leggere: %1$s</string>
+    <string name="err_file_bad">Il file non ha passato il controllo.</string>
+
+    <!-- controllo del .bin -->
+    <string name="bin_not_watchface">non è un quadrante (manca la firma 5A A5 34 12)</string>
+    <string name="bin_zip">è un archivio zip, non il .bin di un quadrante</string>
+    <string name="bin_too_small">il file è troppo corto (%1$s)</string>
+    <string name="bin_too_big">il file è troppo grande (%1$s; limite 16 MB)</string>
+    <string name="bin_no_faces">l\'intestazione non ha facce</string>
+    <string name="bin_too_many_faces">troppe facce (%1$s)</string>
+    <string name="bin_no_id">l\'intestazione non ha l\'ID</string>
+    <string name="bin_bad_id">l\'ID contiene caratteri non validi</string>
+    <string name="bin_name_outside">la tabella del nome è fuori dal file</string>
+    <string name="bin_headers_outside">le intestazioni delle facce sono fuori dal file: il file è tagliato?</string>
+    <string name="bin_bad_count">numero di elementi non valido (faccia/sezione %1$s)</string>
+    <string name="bin_table_outside">una tabella è fuori dal file (faccia/sezione %1$s): il file è tagliato?</string>
+    <string name="bin_block_outside">un blocco è fuori dal file (faccia/sezione/blocco %1$s): il file è tagliato?</string>
+    <string name="bin_preview_outside">l\'anteprima della faccia %1$s è fuori dal file</string>
+    <string name="bin_unknown_format">formato sconosciuto %1$s (noti: 0800, 0903)</string>
+    <string name="bin_not_zero_24">il byte 24 dell\'intestazione non è zero (%1$s): la band potrebbe rifiutare il file</string>
+    <string name="bin_unusual_menu">valore del menu insolito %1$s (atteso 4 o 6)</string>
+    <string name="bin_id_not_numeric">l\'ID non è un numero (%1$s)</string>
+    <string name="bin_official_id">l\'ID %1$s è nella serie dei quadranti Xiaomi: potrebbe sovrapporsi a uno di loro</string>
+    <string name="bin_empty_aod">la faccia sempre accesa (%1$s) è vuota: la Band 11 non mostrerebbe il quadrante</string>
+
+    <!-- chiavi -->
+    <string name="keys_title">Chiave della band</string>
+    <string name="keys_intro">PillsTransfer parla con la band usando la chiave che Mi Fitness ha creato quando l\'ha associata. Si prende una volta dallo zip dei log di Mi Fitness (vedi Istruzioni) e resta valida finché la band non viene riassociata o ripristinata.</string>
+    <string name="keys_import">Importa lo zip dei log…</string>
+    <string name="keys_manual">Inserisci una chiave a mano…</string>
+    <string name="keys_saved">Chiavi salvate</string>
+    <string name="keys_none">Nessuna chiave salvata.</string>
+    <string name="keys_delete">Elimina</string>
+    <string name="keys_delete_confirm">Eliminare la chiave di %1$s?</string>
+    <string name="keys_reading">Lettura dei log…</string>
+    <string name="keys_found">Chiave salvata: %1$s.</string>
+    <string name="keys_not_found">In questo file non c\'è la chiave della band. Crea un nuovo zip dei log con la band collegata a Mi Fitness.</string>
+    <string name="keys_read_error">Il file non si può leggere: %1$s</string>
+    <string name="keys_zip_warning">Lo zip contiene le chiavi della tua band: non condividerlo. Ora puoi cancellarlo.</string>
+    <string name="keys_manual_name">Nome della band (es. Xiaomi Smart Band 11)</string>
+    <string name="keys_manual_key">Chiave: 32 cifre esadecimali</string>
+    <string name="keys_manual_bad">La chiave deve avere 32 cifre esadecimali.</string>
+    <string name="keys_entry">%1$s · chiave …%2$s</string>
+
+    <!-- istruzioni -->
+    <string name="instructions_title">Istruzioni</string>
+    <string name="about_version">PillsTransfer %1$s · GNU AGPL v3.0 o successiva</string>
+</resources>

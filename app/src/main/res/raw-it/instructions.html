@@ -1,0 +1,39 @@
+<h3>A cosa serve</h3>
+<p>PillsTransfer manda i quadranti (file .bin) alla Xiaomi Smart Band 10 e 11 senza passare dal catalogo di Mi Fitness. Fa solo questo: si collega quando premi <b>Invia alla band</b> e si stacca a lavoro finito. Non usa internet e non resta in sottofondo.</p>
+
+<h3>La prima volta: la chiave della band</h3>
+<p>La band accetta comandi solo da chi conosce la sua chiave, creata da Mi Fitness quando l'ha associata. Mi Fitness la scrive nei suoi log.</p>
+<p><b>1.</b> In Mi Fitness apri la pagina delle informazioni sull'app (quella con la versione) e tocca velocemente l'icona una decina di volte: Mi Fitness crea uno zip con i log in una cartella dentro <i>Download</i>.<br>
+<b>2.</b> In PillsTransfer: <b>⋮ › Importa lo zip dei log di Mi Fitness</b>, poi scegli lo zip. La chiave viene salvata solo dentro PillsTransfer.<br>
+<b>3.</b> Lo zip contiene le chiavi della band: non condividerlo. Dopo l'importazione puoi cancellarlo.</p>
+<p>La chiave resta valida finché la band non viene riassociata o ripristinata: in quel caso rifai l'importazione. Non dissociare la band da Mi Fitness. Se lo zip non funzionasse più, la chiave (32 cifre esadecimali) si può anche inserire a mano.</p>
+
+<h3>Ogni invio</h3>
+<p><b>1.</b> Togli a Mi Fitness il permesso <b>Dispositivi nelle vicinanze</b>: pulsante <b>Apri le autorizzazioni di Mi Fitness</b> › Autorizzazioni › Dispositivi nelle vicinanze › Non consentire. Finché Mi Fitness ha quel permesso tiene occupata la band e nessun'altra app può collegarsi.<br>
+<b>2.</b> In PillsTransfer scegli la band, poi <b>1 · Carica e controlla un file .bin</b>: compaiono l'anteprima e l'esito del controllo. Se va bene, <b>2 · Invia alla band</b>.<br>
+<b>3.</b> Ridai il permesso a Mi Fitness: si ricollega da sola.</p>
+<p>PillsTransfer chiede solo il permesso <b>Dispositivi nelle vicinanze</b> e glielo puoi lasciare sempre: si collega solo quando premi il pulsante.</p>
+<p>Il file viene riletto al momento dell'invio: se nel frattempo l'hai ricompilato, PillsTransfer non invia, mostra il nuovo controllo e la nuova anteprima e aspetta che premi di nuovo <b>Invia alla band</b>. Un .bin si può anche aprire con PillsTransfer da un'altra app (file manager, condivisione).</p>
+
+<h3>Il controllo del file</h3>
+<p>Prima dell'invio PillsTransfer controlla che il file sia un quadrante (firma 5A A5 34 12), che abbia un ID e almeno una faccia, e che sia intero: ogni tabella e ogni blocco devono stare dentro il file. Non giudica cosa disegna il quadrante, che è compito del programma che l'ha creato. Gli avvisi (in arancione) non bloccano l'invio, gli errori (in rosso) sì: il pulsante di invio resta spento.</p>
+
+<h3>Quadrante già presente</h3>
+<p>A fine invio la band passa da sola al nuovo quadrante. Se sulla band c'è già un quadrante con lo stesso ID (per esempio la versione precedente), PillsTransfer non lo tocca e si ferma con un messaggio: toglilo dalla band o da Mi Fitness, oppure dai al nuovo un altro ID, poi riprova.</p>
+
+<h3>Se qualcosa non va</h3>
+<p>• <b>Collegamento non riuscito</b>: controlla di aver tolto il permesso a Mi Fitness, che il Bluetooth sia acceso e che la band sia vicina.<br>
+• <b>La chiave non è di questa band</b>: importa uno zip dei log nuovo.<br>
+• <b>La band ha rifiutato il quadrante</b>: forse è piena; cancella un quadrante e riprova.<br>
+• Spunta <b>dettagli tecnici</b> nel registro per vedere i messaggi scambiati con la band. Il pulsante <b>Copia</b> copia tutto il registro, dettagli compresi (mai la chiave), da incollare in un messaggio.</p>
+
+<h3>L'anteprima in Mi Fitness</h3>
+<p>Mi Fitness mostra i quadranti fatti da te senza anteprima: l'immagine la prende dal catalogo Xiaomi in base all'ID, e il catalogo non li conosce. Non dipende da PillsTransfer.</p>
+
+<h3>Avvertenze</h3>
+<p>PillsTransfer non è un'app Xiaomi e non ha legami con Xiaomi. Si usa a proprio rischio: un quadrante difettoso può bloccare o far riavviare la band, e può servire un ripristino. Il programma è fornito «così com'è», senza alcuna garanzia, come dice la licenza.</p>
+
+<h3>Licenza e crediti</h3>
+<p>PillsTransfer è software libero, con licenza GNU Affero General Public License v3.0 o successiva.<br>
+Il collegamento con la band (autenticazione, protocollo seriale, invio dei dati) è derivato da <b>Gadgetbridge</b> (gadgetbridge.org), © Gadgetbridge contributors, GNU AGPL v3.0 o successiva.<br>
+La struttura del .bin controllata prima dell'invio viene da <b>Pills Maker</b>, da cui viene anche la pillola dell'icona.</p>

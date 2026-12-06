@@ -1,0 +1,21 @@
+# Gradle / Android Studio
+.gradle/
+build/
+app/build/
+app/release/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# never in the repository: signing keys, built apps, band logs, watch faces
+*.jks
+*.keystore
+keystore.properties
+*.apk
+*.aab
+*.zip
+*.bin

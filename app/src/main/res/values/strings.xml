@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">PillsTransfer</string>
+
+    <string name="menu_more">More options</string>
+    <string name="menu_import">Import the Mi Fitness log zip…</string>
+    <string name="menu_keys">Band key…</string>
+    <string name="menu_instructions">Instructions and licence</string>
+    <string name="back">Back</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- band -->
+    <string name="section_band">Band</string>
+    <string name="band_none">No paired band. Pair it with Mi Fitness first.</string>
+    <string name="band_permission_needed">PillsTransfer needs the “Nearby devices” permission to see the band.</string>
+    <string name="band_permission_button">Allow “Nearby devices”</string>
+    <string name="bluetooth_off">Bluetooth is off.</string>
+    <string name="key_found">Key: %1$s</string>
+    <string name="key_missing">No key for this band: import the Mi Fitness log zip.</string>
+    <string name="keys_button">Band key…</string>
+
+    <!-- watch face -->
+    <string name="section_file">Watch face (.bin)</string>
+    <string name="pick_button">1 · Load and check a .bin file…</string>
+    <string name="file_none">No file chosen.</string>
+    <string name="file_info">%1$s\nID %2$s · %3$s · format %4$s · faces: %5$d</string>
+    <string name="file_name_translated">(name translated by the band)</string>
+    <string name="check_ok">Check passed: it can be sent.</string>
+    <string name="check_warnings">Check: it can be sent, but:</string>
+    <string name="check_errors">Check: it cannot be sent:</string>
+
+    <!-- Mi Fitness -->
+    <string name="section_mifit">Mi Fitness</string>
+    <string name="mifit_missing">Mi Fitness is not installed: nothing to do.</string>
+    <string name="mifit_connected">Mi Fitness still has the “Nearby devices” permission and keeps the band busy: remove it before sending.</string>
+    <string name="mifit_detached">Mi Fitness has no “Nearby devices” permission: the band is free. Give it back after sending.</string>
+    <string name="mifit_button">Open the Mi Fitness permissions</string>
+
+    <!-- sending -->
+    <string name="send_button">2 · Send to the band</string>
+    <string name="cancel_button">Cancel</string>
+    <string name="status_idle">Ready.</string>
+    <string name="status_connecting">Connecting to %1$s…</string>
+    <string name="status_connect_failed">Connection failed. Is the Mi Fitness permission removed? Is the band close by and awake?</string>
+    <string name="step_connected">Connected.</string>
+    <string name="step_protocol">Serial protocol %1$s.</string>
+    <string name="step_authenticating">Authenticating with the key…</string>
+    <string name="step_authenticated">Authenticated.</string>
+    <string name="step_listing">Reading the faces on the band…</string>
+    <string name="step_removing">Removing the old copy (%1$s)…</string>
+    <string name="step_installing">Install request, ID %1$s…</string>
+    <string name="step_uploading">Sending: %1$s…</string>
+    <string name="step_waiting">Waiting for the band to finish…</string>
+    <string name="step_activating">Making it the active face…</string>
+    <string name="step_done">Done: the face is on the band.</string>
+    <string name="done_reminder">Now give Mi Fitness back the “Nearby devices” permission.</string>
+    <string name="faces_on_band">On the band: %1$s</string>
+    <string name="section_log">Log</string>
+    <string name="opt_details">technical details</string>
+    <string name="log_copy">Copy</string>
+    <string name="log_copied">Log copied.</string>
+    <string name="preview_description">Preview of the watch face</string>
+    <string name="file_changed">The file has changed since it was checked: look at the new check, then press Send again.</string>
+
+    <!-- errors -->
+    <string name="err_connection_lost">The connection dropped.</string>
+    <string name="err_no_session">The band did not open the session.</string>
+    <string name="err_wrong_key">The key does not belong to this band. Import a new log zip (the key changes when the band is paired again or reset).</string>
+    <string name="err_auth_refused">The band refused the authentication (%1$s).</string>
+    <string name="err_timeout">The band did not answer (%1$s).</string>
+    <string name="err_no_ack">The band stopped confirming the data (frame %1$s).</string>
+    <string name="err_already_present">The band already has a face with ID %1$s. Remove it from the band (or from Mi Fitness), or give the new one another ID, then try again.</string>
+    <string name="err_not_removable">The face with ID %1$s is on the band and cannot be removed.</string>
+    <string name="err_install_refused">The band refused the face (code %1$s). It may be full: delete a face and try again.</string>
+    <string name="err_upload_refused">The band refused the upload (code %1$s).</string>
+    <string name="err_not_in_list">Sent, but the band does not list the face: it probably rejected it.</string>
+    <string name="err_protocol">Unexpected data from the band (%1$s).</string>
+    <string name="err_cancelled">Cancelled.</string>
+    <string name="err_unexpected">Unexpected error: %1$s</string>
+    <string name="err_no_device">Choose the band first.</string>
+    <string name="err_no_key">Import the key of this band first.</string>
+    <string name="err_no_file">Choose a .bin file first.</string>
+    <string name="err_file_unreadable">The file cannot be read: %1$s</string>
+    <string name="err_file_bad">The file did not pass the check.</string>
+
+    <!-- .bin check -->
+    <string name="bin_not_watchface">it is not a watch face (no 5A A5 34 12 signature)</string>
+    <string name="bin_zip">it is a zip archive, not a watch face .bin</string>
+    <string name="bin_too_small">the file is too short (%1$s)</string>
+    <string name="bin_too_big">the file is too big (%1$s; limit 16 MB)</string>
+    <string name="bin_no_faces">the header has no faces</string>
+    <string name="bin_too_many_faces">too many faces (%1$s)</string>
+    <string name="bin_no_id">the header has no ID</string>
+    <string name="bin_bad_id">the ID contains invalid characters</string>
+    <string name="bin_name_outside">the name table is outside the file</string>
+    <string name="bin_headers_outside">the face headers are outside the file: is the file cut short?</string>
+    <string name="bin_bad_count">invalid table count (face/section %1$s)</string>
+    <string name="bin_table_outside">a table is outside the file (face/section %1$s): is the file cut short?</string>
+    <string name="bin_block_outside">a block is outside the file (face/section/block %1$s): is the file cut short?</string>
+    <string name="bin_preview_outside">the preview of face %1$s is outside the file</string>
+    <string name="bin_unknown_format">unknown format %1$s (known: 0800, 0903)</string>
+    <string name="bin_not_zero_24">header byte 24 is not zero (%1$s): the band may refuse the file</string>
+    <string name="bin_unusual_menu">unusual menu value %1$s (expected 4 or 6)</string>
+    <string name="bin_id_not_numeric">the ID is not a number (%1$s)</string>
+    <string name="bin_official_id">the ID %1$s is in the range of the Xiaomi faces: it may clash with one of them</string>
+    <string name="bin_empty_aod">the always-on face (%1$s) is empty: the Band 11 would not show the face</string>
+
+    <!-- keys -->
+    <string name="keys_title">Band key</string>
+    <string name="keys_intro">PillsTransfer talks to the band with the key that Mi Fitness created when it paired the band. Take it once from the Mi Fitness log zip (see Instructions); it stays valid until the band is paired again or reset.</string>
+    <string name="keys_import">Import the log zip…</string>
+    <string name="keys_manual">Enter a key by hand…</string>
+    <string name="keys_saved">Saved keys</string>
+    <string name="keys_none">No key saved.</string>
+    <string name="keys_delete">Delete</string>
+    <string name="keys_delete_confirm">Delete the key of %1$s?</string>
+    <string name="keys_reading">Reading the logs…</string>
+    <string name="keys_found">Key saved: %1$s.</string>
+    <string name="keys_not_found">No band key in this file. Make a new log zip with the band connected to Mi Fitness.</string>
+    <string name="keys_read_error">The file cannot be read: %1$s</string>
+    <string name="keys_zip_warning">The zip contains the keys of your band: do not share it. You can delete it now.</string>
+    <string name="keys_manual_name">Band name (e.g. Xiaomi Smart Band 11)</string>
+    <string name="keys_manual_key">Key: 32 hexadecimal digits</string>
+    <string name="keys_manual_bad">The key must be 32 hexadecimal digits.</string>
+    <string name="keys_entry">%1$s · key …%2$s</string>
+
+    <!-- instructions -->
+    <string name="instructions_title">Instructions</string>
+    <string name="about_version">PillsTransfer %1$s · GNU AGPL v3.0 or later</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon, cropped, for the title bar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group
+        android:rotation="-90"
+        android:translateX="18"
+        android:translateY="36">
+        <path
+            android:fillColor="#F5F5FA"
+            android:pathData="M0,-11 L-15,-11 A11,11 0 0 0 -15,11 L0,11 Z" />
+        <path
+            android:fillColor="#3478F6"
+            android:pathData="M0,-11 L15,-11 A11,11 0 0 1 15,11 L0,11 Z" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M-15,-11 L15,-11 A11,11 0 0 1 15,11 L-15,11 A11,11 0 0 1 -15,-11 Z"
+            android:strokeColor="#242154"
+            android:strokeLineJoin="round"
+            android:strokeWidth="3.2" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M0,-11 L0,11"
+            android:strokeColor="#242154"
+            android:strokeWidth="3.2" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M8,-5 L15,-5"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="3" />
+    </group>
+    <group
+        android:translateX="34"
+        android:translateY="36">
+        <path
+            android:fillColor="#E94078"
+            android:pathData="M0.00,-4.20 L19.00,-4.20 L19.00,-10.50 L32.00,0.00 L19.00,10.50 L19.00,4.20 L0.00,4.20 Z"
+            android:strokeColor="#242154"
+            android:strokeLineJoin="round"
+            android:strokeWidth="3.2" />
+    </group>
+</vector>

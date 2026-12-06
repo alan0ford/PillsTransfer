@@ -1,0 +1,60 @@
+PillsTransfer 0.1.1 - invio dei quadranti (.bin) alla Xiaomi Smart Band 10 e 11
+==============================================================================
+
+COMPILARE
+1. Android Studio > File > Open > questa cartella (TransferFace).
+2. Attendere la sincronizzazione Gradle. Usa le stesse versioni di MyCarta
+   (Gradle 9.6.0, plugin Android 9.5.3, SDK 36): dovrebbe trovare tutto
+   gia' scaricato. Nessuna libreria oltre ad Android.
+3. Build > Generate App Bundles or APKs > Build APK(s)
+   (oppure Run con il telefono collegato).
+   L'APK e' in app\build\outputs\apk\debug\app-debug.apk
+
+PRIMO AVVIO
+- Android chiede il permesso "Dispositivi nelle vicinanze": Consenti.
+- Menu (tre puntini) > Importa lo zip dei log di Mi Fitness > scegli lo zip.
+  La chiave viene salvata in PillsTransfer. Lo zip puoi cancellarlo.
+
+OGNI INVIO
+1. "Apri le autorizzazioni di Mi Fitness" > Autorizzazioni >
+   Dispositivi nelle vicinanze > Non consentire.
+2. Torna in PillsTransfer: la riga di Mi Fitness diventa verde.
+   Scegli la band, poi "1 · Carica e controlla": compaiono anteprima ed
+   esito del controllo. Se va bene, "2 · Invia alla band".
+3. Ridai il permesso a Mi Fitness.
+Il .bin viene riletto all'invio: se nel frattempo l'hai ricompilato,
+non parte, mostra il nuovo controllo e aspetta un altro "Invia".
+Se sulla band c'e' gia' un quadrante con lo stesso ID l'invio si ferma
+con un messaggio: toglilo dalla band o da Mi Fitness, poi riprova.
+La band rende attivo da sola il nuovo quadrante.
+Le istruzioni complete sono nell'app (menu > Istruzioni e licenza).
+
+REGISTRO
+"dettagli tecnici" mostra i messaggi scambiati con la band (mai la chiave).
+Il pulsante "Copia" copia tutto il registro, dettagli compresi: incollalo
+nella sessione se qualcosa non va.
+La riga "band window N" dice quanti pacchetti la band accetta senza
+conferma: l'invio ne manda fino a N alla volta (prima uno solo, lento).
+
+PRIVACY
+- Un solo permesso: Dispositivi nelle vicinanze. Niente internet.
+- La chiave resta nella memoria privata dell'app (esclusa dai backup).
+
+FILE DEL PROGETTO
+- app\src\main\java\...\core\   il protocollo, in Java puro (senza Android):
+  Session (la sequenza), Auth (autenticazione), SppV1/SppV2 (pacchetti),
+  Messages (comandi protobuf), Upload, BinCheck (controllo del .bin),
+  KeyImport (chiave dallo zip).
+- app\src\main\java\...\        le tre schermate (MainActivity,
+  KeysActivity, InstructionsActivity) e piccoli aiuti.
+- app\src\main\res\raw\instructions.html (inglese) e raw-it\ (italiano).
+- selftest\   prova del protocollo contro una band simulata (vedi README).
+- LICENSE (GNU AGPL v3.0), NOTICE.md (crediti: Gadgetbridge, Pills Maker),
+  README.md (italiano e inglese, per GitHub).
+
+DA VERIFICARE SUL POLSO (versione 0.2)
+- 0.1.1 provata sulla Band 11: collegamento, invio e attivazione OK,
+  ma trasferimento lentissimo.
+- 0.2.0: invio a finestra (piu' pacchetti in volo): tempo di trasferimento.
+- Messaggio con WF gia' presente (stesso ID).
+- Band 10 non ancora provata.

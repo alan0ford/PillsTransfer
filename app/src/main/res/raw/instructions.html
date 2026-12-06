@@ -1,0 +1,39 @@
+<h3>What it is for</h3>
+<p>PillsTransfer sends watch faces (.bin files) to the Xiaomi Smart Band 10 and 11 without going through the Mi Fitness catalogue. That is all it does: it connects when you press <b>Send to the band</b> and lets go when the job is done. It does not use the internet and does not run in the background.</p>
+
+<h3>The first time: the band key</h3>
+<p>The band only takes commands from whoever knows its key, which Mi Fitness created when it paired the band. Mi Fitness writes it in its logs.</p>
+<p><b>1.</b> In Mi Fitness open the page with the information about the app (the one with the version) and quickly tap the icon about ten times: Mi Fitness writes a zip of its logs in a folder inside <i>Download</i>.<br>
+<b>2.</b> In PillsTransfer: <b>⋮ › Import the Mi Fitness log zip</b>, then choose the zip. The key is saved only inside PillsTransfer.<br>
+<b>3.</b> The zip contains the keys of your band: do not share it. You can delete it after the import.</p>
+<p>The key stays valid until the band is paired again or reset: then import it again. Do not unpair the band from Mi Fitness. If the zip stops working, the key (32 hexadecimal digits) can also be entered by hand.</p>
+
+<h3>Every time you send</h3>
+<p><b>1.</b> Remove the <b>Nearby devices</b> permission from Mi Fitness: button <b>Open the Mi Fitness permissions</b> › Permissions › Nearby devices › Don't allow. While Mi Fitness has that permission it keeps the band busy and no other app can connect.<br>
+<b>2.</b> In PillsTransfer choose the band, then <b>1 · Load and check a .bin file</b>: the preview and the result of the check appear. If it is fine, <b>2 · Send to the band</b>.<br>
+<b>3.</b> Give the permission back to Mi Fitness: it reconnects by itself.</p>
+<p>PillsTransfer only asks for the <b>Nearby devices</b> permission, and you can leave it on: it connects only when you press the button.</p>
+<p>The file is read again when you send: if you have compiled it again in the meantime, PillsTransfer does not send, shows the new check and preview and waits for you to press <b>Send to the band</b> again. A .bin can also be opened with PillsTransfer from another app (file manager, share).</p>
+
+<h3>The file check</h3>
+<p>Before sending, PillsTransfer checks that the file is a watch face (signature 5A A5 34 12), that it has an ID and at least one face, and that it is whole: every table and every block must lie inside the file. It does not judge what the face draws: that is the job of the program that made it. Warnings (orange) do not stop the sending, errors (red) do: the send button stays off.</p>
+
+<h3>Face already on the band</h3>
+<p>When the sending is over the band switches to the new face by itself. If the band already has a face with the same ID (for example the previous version), PillsTransfer leaves it alone and stops with a message: remove it from the band or from Mi Fitness, or give the new one another ID, then try again.</p>
+
+<h3>If something goes wrong</h3>
+<p>• <b>Connection failed</b>: check that the Mi Fitness permission is removed, that Bluetooth is on and that the band is close by.<br>
+• <b>The key does not belong to this band</b>: import a new log zip.<br>
+• <b>The band refused the face</b>: it may be full; delete a face and try again.<br>
+• Tick <b>technical details</b> under the log to see the messages exchanged with the band. The <b>Copy</b> button copies the whole log, details included (never the key), to paste in a message.</p>
+
+<h3>The preview in Mi Fitness</h3>
+<p>Mi Fitness shows your own faces without a preview: it takes the picture from the Xiaomi catalogue by ID, and the catalogue does not know them. It does not depend on PillsTransfer.</p>
+
+<h3>Disclaimer</h3>
+<p>PillsTransfer is not a Xiaomi app and has no ties with Xiaomi. Use it at your own risk: a faulty face can hang or restart the band, and a reset may be needed. The program is provided "as is", without any warranty, as the licence says.</p>
+
+<h3>Licence and credits</h3>
+<p>PillsTransfer is free software, licensed under the GNU Affero General Public License v3.0 or later.<br>
+The link with the band (authentication, serial protocol, data upload) is derived from <b>Gadgetbridge</b> (gadgetbridge.org), © Gadgetbridge contributors, GNU AGPL v3.0 or later.<br>
+The .bin structure checked before sending comes from <b>Pills Maker</b>, which also gave the pill of the icon.</p>

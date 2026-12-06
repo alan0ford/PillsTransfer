@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the Pills Maker palette -->
+    <color name="navy">#242154</color>
+    <color name="blue">#3478F6</color>
+    <color name="pink">#E94078</color>
+    <color name="yellow">#FAC83C</color>
+    <color name="paper">#F7F7FB</color>
+    <color name="card">#FFFFFF</color>
+    <color name="line">#DCDBE8</color>
+    <color name="text">#1E1C3A</color>
+    <color name="text_soft">#5B5980</color>
+    <color name="ok">#1E7D45</color>
+    <color name="warn">#B26A00</color>
+    <color name="error">#C62845</color>
+    <color name="icon_background">#FFFFFF</color>
+</resources>
