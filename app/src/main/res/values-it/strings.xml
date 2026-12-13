@@ -64,6 +64,7 @@
     <!-- errori -->
     <string name="err_connection_lost">La connessione si è interrotta.</string>
     <string name="err_no_session">La band non ha aperto la sessione.</string>
+    <string name="err_wrong_keys">Nessuna delle %1$s chiavi salvate è di questa band. Importa uno zip dei log nuovo dal telefono a cui la band è associata adesso (la chiave cambia quando la band viene riassociata o ripristinata).</string>
     <string name="err_wrong_key">La chiave non è di questa band. Importa uno zip dei log nuovo (la chiave cambia quando la band viene riassociata o ripristinata).</string>
     <string name="err_auth_refused">La band ha rifiutato l\'autenticazione (%1$s).</string>
     <string name="err_timeout">La band non ha risposto (%1$s).</string>
@@ -106,7 +107,7 @@
 
     <!-- chiavi -->
     <string name="keys_title">Chiave della band</string>
-    <string name="keys_intro">PillsTransfer parla con la band usando la chiave che Mi Fitness ha creato quando l\'ha associata. Si prende una volta dallo zip dei log di Mi Fitness (vedi Istruzioni) e resta valida finché la band non viene riassociata o ripristinata.</string>
+    <string name="keys_intro">PillsTransfer parla con la band usando la chiave che Mi Fitness ha creato quando l\'ha associata. Si prende una volta dallo zip dei log di Mi Fitness (vedi Istruzioni) e resta valida finché la band non viene riassociata o ripristinata. Se lo zip ha più chiavi, all\'invio vengono provate tutte.</string>
     <string name="keys_import">Importa lo zip dei log…</string>
     <string name="keys_manual">Inserisci una chiave a mano…</string>
     <string name="keys_saved">Chiavi salvate</string>
@@ -114,7 +115,7 @@
     <string name="keys_delete">Elimina</string>
     <string name="keys_delete_confirm">Eliminare la chiave di %1$s?</string>
     <string name="keys_reading">Lettura dei log…</string>
-    <string name="keys_found">Chiave salvata: %1$s.</string>
+    <string name="keys_found">Chiavi salvate: %1$s.</string>
     <string name="keys_not_found">In questo file non c\'è la chiave della band. Crea un nuovo zip dei log con la band collegata a Mi Fitness.</string>
     <string name="keys_read_error">Il file non si può leggere: %1$s</string>
     <string name="keys_zip_warning">Lo zip contiene le chiavi della tua band: non condividerlo. Ora puoi cancellarlo.</string>

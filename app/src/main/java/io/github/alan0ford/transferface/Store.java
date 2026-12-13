@@ -77,13 +77,15 @@ final class Store {
         prefs.edit().putString(KEYS, a.toString()).apply();
     }
 
-    /** Adds a key; replaces the entry with the same key or the same band (did). */
+    /**
+     * Adds a key; replaces only the entry with the same key. Logs may hold an old key of the same
+     * band next to the current one: both are kept and the sending tries them all.
+     */
     void putKey(final KeyEntry entry) {
         final List<KeyEntry> list = keys();
         final List<KeyEntry> out = new ArrayList<>();
         for (final KeyEntry e : list) {
-            final boolean sameBand = !entry.did.isEmpty() && entry.did.equals(e.did);
-            if (!e.key.equals(entry.key) && !sameBand) {
+            if (!e.key.equals(entry.key)) {
                 out.add(e);
             }
         }
@@ -109,6 +111,12 @@ final class Store {
     KeyEntry keyFor(final String deviceName, final String address) {
         final List<KeyEntry> list = keys();
         final String addr = address == null ? "" : address.toUpperCase(Locale.ROOT);
+        final String good = prefs.getString("good_" + addr, "");
+        for (final KeyEntry e : list) {
+            if (!good.isEmpty() && e.key.equals(good)) {
+                return e;   // the band accepted it last time
+            }
+        }
         for (final KeyEntry e : list) {
             if (e.macTail.length() >= 5 && addr.endsWith(e.macTail.toUpperCase(Locale.ROOT))) {
                 return e;
@@ -128,6 +136,26 @@ final class Store {
             return byName;
         }
         return list.size() == 1 ? list.get(0) : null;
+    }
+
+    /** All the saved keys, the one {@link #keyFor} picks first: the sending tries them in order. */
+    List<KeyEntry> keysFor(final String deviceName, final String address) {
+        final KeyEntry best = keyFor(deviceName, address);
+        final List<KeyEntry> out = new ArrayList<>();
+        if (best != null) {
+            out.add(best);
+        }
+        for (final KeyEntry e : keys()) {
+            if (best == null || !e.key.equals(best.key)) {
+                out.add(e);
+            }
+        }
+        return out;
+    }
+
+    /** Remembers the key the band accepted, so it comes first next time. */
+    void setGoodKey(final String address, final String key) {
+        prefs.edit().putString("good_" + address.toUpperCase(Locale.ROOT), key).apply();
     }
 
     String lastDevice() {

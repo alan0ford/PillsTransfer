@@ -185,6 +185,10 @@ public final class SelfTest {
     }
 
     static Object run(byte[] bin, byte[] phoneKey, byte[] bandKey, Session.Options opt, Setup setup, List<String> steps) throws Exception {
+        return run(bin, java.util.Collections.singletonList(phoneKey), bandKey, opt, setup, steps);
+    }
+
+    static Object run(byte[] bin, List<byte[]> phoneKeys, byte[] bandKey, Session.Options opt, Setup setup, List<String> steps) throws Exception {
         Pipe toBand = new Pipe(), toPhone = new Pipe();
         FakeBand band = new FakeBand(toBand.in, toPhone.out, bandKey);
         setup.apply(band);
@@ -206,7 +210,7 @@ public final class SelfTest {
                 if (System.getenv("TF_DEBUG") != null) System.out.println("      | " + line);
             }
         };
-        Session s = new Session(toPhone.in, toBand.out, phoneKey, new Session.PhoneInfo(36f, "Pixel Test", "IT"), opt, l, new SecureRandom());
+        Session s = new Session(toPhone.in, toBand.out, phoneKeys, new Session.PhoneInfo(36f, "Pixel Test", "IT"), opt, l, new SecureRandom());
         Object result;
         long t0 = System.currentTimeMillis();
         try {
@@ -260,6 +264,18 @@ public final class SelfTest {
         r = run(bin, key, Hex.parse("ffeeddccbbaa99887766554433221100"), opts(), b -> {
         }, steps);
         check(r instanceof SessionException && ((SessionException) r).code == SessionException.Code.WRONG_KEY, "wrong key detected " + r);
+
+        steps.clear();
+        byte[] old = Hex.parse("ffeeddccbbaa99887766554433221100");
+        r = run(bin, Arrays.asList(old, key), key, opts(), b -> {
+        }, steps);
+        check(r instanceof FakeBand && Arrays.equals(((FakeBand) r).received, bin), "old key first, right key second: installed " + steps);
+
+        steps.clear();
+        r = run(bin, Arrays.asList(old, Hex.parse("0f0e0d0c0b0a09080706050403020100")), key, opts(), b -> {
+        }, steps);
+        check(r instanceof SessionException && ((SessionException) r).code == SessionException.Code.WRONG_KEY
+                && "2".equals(((SessionException) r).detail), "two wrong keys: 'none of 2' " + r);
 
         steps.clear();
         r = run(bin, key, key, opts(), b -> {

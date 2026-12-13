@@ -89,7 +89,8 @@ public final class Session {
 
     private final InputStream in;
     private final OutputStream out;
-    private final byte[] key;
+    private final List<byte[]> keys = new java.util.ArrayList<>();
+    private volatile int keyUsed = -1;
     private final PhoneInfo phone;
     private final Options options;
     private final Listener listener;
@@ -125,9 +126,23 @@ public final class Session {
 
     public Session(final InputStream in, final OutputStream out, final byte[] key, final PhoneInfo phone,
                    final Options options, final Listener listener, final SecureRandom random) {
+        this(in, out, java.util.Collections.singletonList(key), phone, options, listener, random);
+    }
+
+    /**
+     * @param keys the keys to try, the most likely first: the band's answer to the phone nonce
+     *             tells which one is right without asking again (logs may hold old keys too)
+     */
+    public Session(final InputStream in, final OutputStream out, final List<byte[]> keys, final PhoneInfo phone,
+                   final Options options, final Listener listener, final SecureRandom random) {
         this.in = in;
         this.out = out;
-        this.key = key.clone();
+        for (final byte[] k : keys) {
+            this.keys.add(k.clone());
+        }
+        if (this.keys.isEmpty()) {
+            throw new IllegalArgumentException("no key");
+        }
         this.phone = phone;
         this.options = options;
         this.listener = listener;
@@ -240,23 +255,32 @@ public final class Session {
 
     private void authenticate() throws SessionException {
         listener.onStep(Step.AUTHENTICATING, "");
-        auth = new Auth(key, random);
-        sendAuth(Messages.authNonce(auth.phoneNonce()));
+        final Auth first = new Auth(keys.get(0), random);
+        auth = first;
+        sendAuth(Messages.authNonce(first.phoneNonce()));
         final Messages.Command nonce = waitFor(Messages.TYPE_AUTH, -1, REPLY_TIMEOUT);
         if (nonce.subtype != Messages.AUTH_NONCE || nonce.watchNonce == null || nonce.watchHmac == null) {
             throw new SessionException(SessionException.Code.AUTH_REFUSED,
                     nonce.subtype + (nonce.authStatus != null ? "/" + nonce.authStatus : ""));
         }
-        final byte[] confirmation;
+        byte[] confirmation = null;
         try {
-            confirmation = auth.buildConfirmation(nonce.watchNonce, nonce.watchHmac,
-                    Messages.companionDevice(phone.apiLevel, phone.model, phone.region));
+            final byte[] device = Messages.companionDevice(phone.apiLevel, phone.model, phone.region);
+            for (int i = 0; i < keys.size() && confirmation == null; i++) {
+                final Auth a = i == 0 ? first : new Auth(keys.get(i), first);
+                confirmation = a.buildConfirmation(nonce.watchNonce, nonce.watchHmac, device);
+                if (confirmation != null) {
+                    auth = a;
+                    keyUsed = i;
+                }
+            }
         } catch (final GeneralSecurityException e) {
             throw new SessionException(SessionException.Code.PROTOCOL, "crypto: " + e.getMessage());
         }
         if (confirmation == null) {
-            throw new SessionException(SessionException.Code.WRONG_KEY, "");
+            throw new SessionException(SessionException.Code.WRONG_KEY, String.valueOf(keys.size()));
         }
+        listener.onDebug("key " + (keyUsed + 1) + " of " + keys.size() + " is right");
         keysReady = true;
         sendAuth(confirmation);
         final Messages.Command result = waitFor(Messages.TYPE_AUTH, -1, REPLY_TIMEOUT);
@@ -737,6 +761,11 @@ public final class Session {
             default:
                 listener.onDebug("<- v2 frame of unknown type " + f.type);
         }
+    }
+
+    /** Which of the keys given was right (0 = the first), or -1 before the authentication. */
+    public int keyUsed() {
+        return keyUsed;
     }
 
     /** Value of key 3 (window) in a session configuration payload, or -1. */

@@ -45,6 +45,15 @@ public final class Auth {
         random.nextBytes(phoneNonce);
     }
 
+    /** Another key tried against the same exchange: same phone nonce as {@code first}. */
+    public Auth(final byte[] secret16, final Auth first) {
+        if (secret16 == null || secret16.length != 16) {
+            throw new IllegalArgumentException("the key must be 16 bytes");
+        }
+        this.secret = secret16.clone();
+        System.arraycopy(first.phoneNonce, 0, phoneNonce, 0, 16);
+    }
+
     public byte[] phoneNonce() {
         return phoneNonce.clone();
     }

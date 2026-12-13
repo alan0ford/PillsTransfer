@@ -10,8 +10,8 @@ android {
         applicationId = "io.github.alan0ford.transferface"
         minSdk = 31          // Android 12: "Nearby devices" is a permission of its own
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.2.0"
+        versionCode = 4
+        versionName = "0.2.1"
     }
 
     buildTypes {

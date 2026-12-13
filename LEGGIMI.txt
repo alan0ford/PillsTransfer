@@ -1,19 +1,42 @@
-PillsTransfer 0.1.1 - invio dei quadranti (.bin) alla Xiaomi Smart Band 10 e 11
+PillsTransfer 0.2.1 - invio dei quadranti (.bin) alla Xiaomi Smart Band 10 e 11
 ==============================================================================
 
-COMPILARE
-1. Android Studio > File > Open > questa cartella (TransferFace).
-2. Attendere la sincronizzazione Gradle. Usa le stesse versioni di MyCarta
-   (Gradle 9.6.0, plugin Android 9.5.3, SDK 36): dovrebbe trovare tutto
-   gia' scaricato. Nessuna libreria oltre ad Android.
+COMPILARE PER PROVA (APK di debug)
+1. Android Studio > File > Open > questa cartella (PillsTransfer).
+2. Attendere la sincronizzazione Gradle (Gradle 9.6.0, plugin Android 9.5.3,
+   SDK 36, come MyCarta). Nessuna libreria oltre ad Android.
 3. Build > Generate App Bundles or APKs > Build APK(s)
    (oppure Run con il telefono collegato).
    L'APK e' in app\build\outputs\apk\debug\app-debug.apk
+Attenzione: l'APK di debug e quello firmato per GitHub hanno firme diverse.
+Per passare dall'uno all'altro sul telefono bisogna disinstallare (e poi
+reimportare la chiave).
+
+PUBBLICARE UNA NUOVA VERSIONE SU GITHUB (alan0ford/PillsTransfer)
+1. Numero di versione: app\build.gradle.kts, versionCode (+1) e versionName.
+2. Android Studio > Build > Generate Signed App Bundle or APK > APK >
+   "Choose existing..." la STESSA chiave .jks della prima pubblicazione
+   (con le sue password) > release > Create.
+   L'APK e' in app\release\app-release.apk
+3. GitHub Desktop: a sinistra compaiono i file cambiati. Controlla che non
+   ci siano .jks, .apk, .zip, .bin, local.properties (il .gitignore li
+   esclude). Scrivi il messaggio in basso (es. "PillsTransfer 0.2.1"),
+   "Commit to main", poi "Push origin" in alto.
+4. Browser, pagina del repository > Releases > Draft a new release:
+   tag 0.2.1 (Create new tag; stesso stile del tag 0.2.0), titolo, due righe di novita' in italiano e
+   inglese, trascina l'APK rinominato PillsTransfer-0.2.1.apk > Publish.
+Chi ha gia' installato la versione firmata aggiorna sopra senza perdere
+la chiave. Se la chiave .jks va persa, gli aggiornamenti non si installano
+piu' sopra: conservala con una copia di riserva.
 
 PRIMO AVVIO
 - Android chiede il permesso "Dispositivi nelle vicinanze": Consenti.
 - Menu (tre puntini) > Importa lo zip dei log di Mi Fitness > scegli lo zip.
-  La chiave viene salvata in PillsTransfer. Lo zip puoi cancellarlo.
+  Le chiavi vengono salvate in PillsTransfer. Lo zip puoi cancellarlo.
+- Lo zip puo' contenere piu' chiavi: tutte le band dell'account Xiaomi
+  (anche associate ad altri telefoni) e chiavi vecchie della stessa band.
+  PillsTransfer le tiene tutte e all'invio le prova a turno; quella giusta
+  la usa per prima le volte dopo. Non serve cancellare le altre.
 
 OGNI INVIO
 1. "Apri le autorizzazioni di Mi Fitness" > Autorizzazioni >
@@ -33,18 +56,19 @@ REGISTRO
 "dettagli tecnici" mostra i messaggi scambiati con la band (mai la chiave).
 Il pulsante "Copia" copia tutto il registro, dettagli compresi: incollalo
 nella sessione se qualcosa non va.
-La riga "band window N" dice quanti pacchetti la band accetta senza
-conferma: l'invio ne manda fino a N alla volta (prima uno solo, lento).
+- "band window N": quanti pacchetti la band accetta senza conferma
+  (3 sulla Band 10 e sulla Band 11); l'invio ne manda fino a N alla volta.
+- "key N of M is right": quale delle chiavi salvate la band ha accettato.
 
 PRIVACY
 - Un solo permesso: Dispositivi nelle vicinanze. Niente internet.
-- La chiave resta nella memoria privata dell'app (esclusa dai backup).
+- Le chiavi restano nella memoria privata dell'app (esclusa dai backup).
 
 FILE DEL PROGETTO
 - app\src\main\java\...\core\   il protocollo, in Java puro (senza Android):
   Session (la sequenza), Auth (autenticazione), SppV1/SppV2 (pacchetti),
   Messages (comandi protobuf), Upload, BinCheck (controllo del .bin),
-  KeyImport (chiave dallo zip).
+  Preview (anteprima), KeyImport (chiavi dallo zip).
 - app\src\main\java\...\        le tre schermate (MainActivity,
   KeysActivity, InstructionsActivity) e piccoli aiuti.
 - app\src\main\res\raw\instructions.html (inglese) e raw-it\ (italiano).
@@ -52,9 +76,8 @@ FILE DEL PROGETTO
 - LICENSE (GNU AGPL v3.0), NOTICE.md (crediti: Gadgetbridge, Pills Maker),
   README.md (italiano e inglese, per GitHub).
 
-DA VERIFICARE SUL POLSO (versione 0.2)
-- 0.1.1 provata sulla Band 11: collegamento, invio e attivazione OK,
-  ma trasferimento lentissimo.
-- 0.2.0: invio a finestra (piu' pacchetti in volo): tempo di trasferimento.
-- Messaggio con WF gia' presente (stesso ID).
-- Band 10 non ancora provata.
+PROVE SUL POLSO
+- Band 11 (6/12): 0.2.0 funziona, velocita' buona.
+- Band 10 Ceramic (13/12): con la 0.2.0 "chiave sbagliata" (l'importazione
+  teneva una sola chiave per band, quella vecchia); con la 0.2.1 funziona.
+- Da provare: messaggio con WF gia' presente (stesso ID).

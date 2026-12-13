@@ -66,6 +66,7 @@
     <!-- errors -->
     <string name="err_connection_lost">The connection dropped.</string>
     <string name="err_no_session">The band did not open the session.</string>
+    <string name="err_wrong_keys">None of the %1$s saved keys belongs to this band. Import a new log zip from the phone the band is paired with now (the key changes when the band is paired again or reset).</string>
     <string name="err_wrong_key">The key does not belong to this band. Import a new log zip (the key changes when the band is paired again or reset).</string>
     <string name="err_auth_refused">The band refused the authentication (%1$s).</string>
     <string name="err_timeout">The band did not answer (%1$s).</string>
@@ -108,7 +109,7 @@
 
     <!-- keys -->
     <string name="keys_title">Band key</string>
-    <string name="keys_intro">PillsTransfer talks to the band with the key that Mi Fitness created when it paired the band. Take it once from the Mi Fitness log zip (see Instructions); it stays valid until the band is paired again or reset.</string>
+    <string name="keys_intro">PillsTransfer talks to the band with the key that Mi Fitness created when it paired the band. Take it once from the Mi Fitness log zip (see Instructions); it stays valid until the band is paired again or reset. If the zip holds several keys, they are all tried when sending.</string>
     <string name="keys_import">Import the log zip…</string>
     <string name="keys_manual">Enter a key by hand…</string>
     <string name="keys_saved">Saved keys</string>
@@ -116,7 +117,7 @@
     <string name="keys_delete">Delete</string>
     <string name="keys_delete_confirm">Delete the key of %1$s?</string>
     <string name="keys_reading">Reading the logs…</string>
-    <string name="keys_found">Key saved: %1$s.</string>
+    <string name="keys_found">Keys saved: %1$s.</string>
     <string name="keys_not_found">No band key in this file. Make a new log zip with the band connected to Mi Fitness.</string>
     <string name="keys_read_error">The file cannot be read: %1$s</string>
     <string name="keys_zip_warning">The zip contains the keys of your band: do not share it. You can delete it now.</string>

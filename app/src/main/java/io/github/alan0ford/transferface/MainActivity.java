@@ -513,7 +513,16 @@ public final class MainActivity extends Activity {
         }
         final Session.Options options = new Session.Options();   // the band activates a new face itself
         log.clear();
-        worker = new Worker(device, name(device), Hex.parse(key.key), options,
+        final List<byte[]> keys = new ArrayList<>();
+        final List<String> keyTexts = new ArrayList<>();
+        for (final Store.KeyEntry e : store.keysFor(name(device), device.getAddress())) {
+            final byte[] k = Hex.parse(e.key);
+            if (k != null && k.length == 16) {
+                keys.add(k);
+                keyTexts.add(e.key);
+            }
+        }
+        worker = new Worker(device, name(device), keys, keyTexts, options,
                 filePersistent ? fileUri : null, fileName, fileBytes);
         setBusy(true);
         worker.start();
@@ -543,7 +552,8 @@ public final class MainActivity extends Activity {
     private final class Worker extends Thread implements Session.Listener {
         private final BluetoothDevice device;
         private final String deviceName;
-        private final byte[] key;
+        private final List<byte[]> keys;
+        private final List<String> keyTexts;
         private final Session.Options options;
         private final Uri reread;
         private final String name;
@@ -553,12 +563,14 @@ public final class MainActivity extends Activity {
         private volatile Session session;
         private volatile boolean cancelled;
 
-        Worker(final BluetoothDevice device, final String deviceName, final byte[] key, final Session.Options options,
+        Worker(final BluetoothDevice device, final String deviceName, final List<byte[]> keys,
+               final List<String> keyTexts, final Session.Options options,
                final Uri reread, final String name, final byte[] bytes) {
             super("PillsTransfer-send");
             this.device = device;
             this.deviceName = deviceName;
-            this.key = key;
+            this.keys = keys;
+            this.keyTexts = keyTexts;
             this.options = options;
             this.reread = reread;
             this.name = name;
@@ -632,9 +644,17 @@ public final class MainActivity extends Activity {
                 final String lang = Locale.getDefault().getLanguage();
                 final Session.PhoneInfo phone = new Session.PhoneInfo(Build.VERSION.SDK_INT, Build.MODEL,
                         (lang.length() >= 2 ? lang.substring(0, 2) : "EN").toUpperCase(Locale.ROOT));
-                session = new Session(s.getInputStream(), s.getOutputStream(), key, phone, options, this,
+                session = new Session(s.getInputStream(), s.getOutputStream(), keys, phone, options, this,
                         new SecureRandom());
-                session.install(bytes, check.id);
+                try {
+                    session.install(bytes, check.id);
+                } finally {
+                    final int used = session.keyUsed();
+                    if (used >= 0) {
+                        store.setGoodKey(device.getAddress(), keyTexts.get(used));
+                        runOnUiThread(MainActivity.this::showKeyStatus);
+                    }
+                }
                 ok = true;
             } catch (final SessionException e) {
                 post(cancelled ? getString(R.string.err_cancelled) : Texts.error(MainActivity.this, e),

@@ -5,12 +5,14 @@
 An Android app that sends watch faces (`.bin` files) to the **Xiaomi Smart Band 10 and 11**, without the Mi Fitness catalogue. It does one thing: it connects when you press *Send to the band*, installs the face and lets go.
 
 - One permission: **Nearby devices**. No internet, no location, nothing in the background.
-- Imports the band key from the **Mi Fitness log zip** (or takes it typed by hand).
+- Imports the band key from the **Mi Fitness log zip** (or takes it typed by hand). If the zip holds several keys (other bands of the account, older pairings), they are all kept and tried in turn: the band tells which one is right.
 - Checks the `.bin` before sending it: signature, ID, faces, every table and block inside the file.
 - Shows the face preview with the check; sends only after a second tap.
 - Stops with a message if the band already has a face with the same ID.
 - Shows whether Mi Fitness still holds the band, with a button to its permission page.
 - English and Italian.
+
+**Download:** the ready-to-install APK is in [Releases](https://github.com/alan0ford/PillsTransfer/releases) (Android 12 or later).
 
 ## How it works
 
@@ -50,12 +52,14 @@ The link with the band (authentication, serial protocol v1/v2, data upload, watc
 App Android che manda i quadranti (file `.bin`) alla **Xiaomi Smart Band 10 e 11** senza il catalogo di Mi Fitness. Fa una cosa sola: si collega quando premi *Invia alla band*, installa il quadrante e si stacca.
 
 - Un solo permesso: **Dispositivi nelle vicinanze**. Niente internet, niente posizione, niente in sottofondo.
-- Importa la chiave della band dallo **zip dei log di Mi Fitness** (o la accetta scritta a mano).
+- Importa la chiave della band dallo **zip dei log di Mi Fitness** (o la accetta scritta a mano). Se lo zip ha più chiavi (altre band dell'account, associazioni precedenti), le tiene tutte e le prova a turno: è la band a dire quale è giusta.
 - Controlla il `.bin` prima di mandarlo: firma, ID, facce, ogni tabella e blocco dentro il file.
 - Mostra l'anteprima del quadrante col controllo; invia solo dopo un secondo tocco.
 - Si ferma con un messaggio se sulla band c'è già un quadrante con lo stesso ID.
 - Mostra se Mi Fitness tiene ancora occupata la band, con un pulsante per la sua pagina dei permessi.
 - Italiano e inglese.
+
+**Download:** l'APK pronto da installare è nelle [Releases](https://github.com/alan0ford/PillsTransfer/releases) (Android 12 o successivo).
 
 ## Come funziona
 

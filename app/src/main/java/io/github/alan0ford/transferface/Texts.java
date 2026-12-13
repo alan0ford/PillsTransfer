@@ -54,7 +54,8 @@ final class Texts {
             case NO_SESSION:
                 return c.getString(R.string.err_no_session);
             case WRONG_KEY:
-                return c.getString(R.string.err_wrong_key);
+                return "1".equals(d) || d.isEmpty() ? c.getString(R.string.err_wrong_key)
+                        : c.getString(R.string.err_wrong_keys, d);
             case AUTH_REFUSED:
                 return c.getString(R.string.err_auth_refused, d);
             case TIMEOUT:
