@@ -12,6 +12,11 @@ An Android app that sends watch faces (`.bin` files) to the **Xiaomi Smart Band 
 - Shows whether Mi Fitness still holds the band, with a button to its permission page.
 - English and Italian.
 
+<p align="center">
+  <img src="docs/images/main-screen.png" width="360" alt="The main screen: band and key, watch face with its check and preview, Mi Fitness, send button and log">
+</p>
+<p align="center"><em>Everything is on one screen (sample band and key).</em></p>
+
 **Download:** the ready-to-install APK is in [Releases](https://github.com/alan0ford/PillsTransfer/releases) (Android 12 or later).
 
 ## How it works
